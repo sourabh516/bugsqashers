@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bug Squashers – Spray check and export traceability</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Sans+3:wght@400;600&family=Noto+Sans+Oriya:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../CSS/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div>
+  <h1>Bug Squashers</h1>
+  <p class="sub" data-i="tag">Check a spray before you do it. Keep a record no one can quietly edit. Give every harvest lot a QR passport.</p>
+ </div>
+ <button class="btn alt" id="lang" aria-label="Switch language">ଓଡ଼ିଆ</button>
+</header>
+<nav role="tablist">
+ <button class="tab" role="tab" data-t="diary" aria-selected="true" data-i="diary">Spray diary</button>
+ <button class="tab" role="tab" data-t="lot" aria-selected="false" data-i="lot">Lot passport</button>
+ <button class="tab" role="tab" data-t="audit" aria-selected="false" data-i="audit">Audit</button>
+</nav>
+
+<section id="diary">
+ <div class="card">
+  <h2 data-i="newSpray">Plan a spray</h2>
+  <div class="grid">
+   <label>Crop<select id="crop"><option>Mango</option><option>Chilli</option><option>Turmeric</option><option>Cashew</option><option>Brinjal</option></select></label>
+   <label>Plot<input id="plot" list="plots" value="Plot A – Khordha"><datalist id="plots"></datalist></label>
+   <label>Pesticide<select id="pest"></select></label>
+   <label>Dose (ml or g per litre)<input id="dose" type="number" step="0.1" min="0" value="1"></label>
+   <label>Spray date<input id="date" type="date"></label>
+   <label>Target market<select id="mkt"><option value="EU">European Union</option><option value="UAE">UAE</option><option value="IN">India (domestic)</option></select></label>
+  </div>
+  <div id="verdict" class="verdict green" role="status" aria-live="polite"></div>
+  <button class="btn" id="save" data-i="save">Save to diary</button>
+  <p class="note" data-i="saveNote">Saving a flagged spray still records it. The diary keeps the truth; the audit shows the flag.</p>
+ </div>
+ <div class="card"><h2 data-i="entries">Diary entries</h2><div class="scroll"><table id="logT"></table></div></div>
+</section>
+
+<section id="lot" hidden>
+ <div class="card">
+  <h2 data-i="makeLot">Create a lot passport</h2>
+  <div class="grid">
+   <label>Plot<select id="lp"></select></label>
+   <label>Planned harvest<input id="lh" type="date"></label>
+   <label>Target market<select id="lm"><option value="EU">European Union</option><option value="UAE">UAE</option><option value="IN">India (domestic)</option></select></label>
+  </div>
+  <div id="lotOut"></div>
+ </div>
+</section>
+
+<section id="audit" hidden>
+ <div class="card">
+  <h2 data-i="integrity">Log integrity</h2>
+  <p id="chain"></p>
+  <div class="row"><button class="btn alt" id="tamper">Simulate tampering</button><button class="btn alt" id="reset">Reset demo data</button></div>
+ </div>
+ <div class="card"><h2 data-i="risk">Risk by plot</h2><div class="scroll"><table id="riskT"></table></div></div>
+</section>
+
+<p class="note">Demo rules use sample values for illustration only. Replace them with CIB&amp;RC approvals, APEDA procedures and the EU pesticide MRL database before real use. Odia text should be reviewed by a native speaker.</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="../JAVASCRIPT/script.js"></script>
+</body>
+</html>
